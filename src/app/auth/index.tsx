@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, SafeAreaView, Text, TextInput, View, Image} from 'react-native';
 import { styles } from './styles';
 
-function IconeChama() {
+function PerfilErica() {
   return (
     <View>
       <Image
@@ -14,14 +14,15 @@ function IconeChama() {
   );
 }
 
-export default function Inicio() {
+export default function Login({ onLogin }: { onLogin?: () => void }) {
   const [senha, setSenha] = useState('');
+  const entrar = () => { if (senha === '3010') onLogin?.(); };
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.conteudo}>
         <View style={styles.marca}>
-          <IconeChama />
+          <PerfilErica />
           <Text style={styles.titulo}>Erica Eilish</Text>
           <Text style={styles.subtitulo}>Sua biblioteca, uma página por vez.</Text>
         </View>
@@ -32,14 +33,16 @@ export default function Inicio() {
             accessibilityLabel="Senha"
             autoCapitalize="none"
             autoCorrect={false}
+            keyboardType="number-pad"
+            maxLength={4}
             onChangeText={setSenha}
-            placeholder="••••••••"
+            placeholder="••••"
             placeholderTextColor="#587064"
             secureTextEntry
             style={styles.campoSenha}
             value={senha}
           />
-          <Pressable accessibilityRole="button" style={styles.botaoEntrar}>
+          <Pressable accessibilityRole="button" onPress={entrar} style={styles.botaoEntrar}>
             <Text style={styles.textoBotao}>Entrar</Text>
           </Pressable>
         </View>

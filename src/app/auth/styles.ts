@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fontSizes } from '../../global';
+import { colors, fontFamilies, fontSizes } from '../../global';
 
 export const styles = StyleSheet.create({
   container: {
@@ -29,14 +29,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  simboloChama: {
-    color: colors.chama,
-    fontSize: 45,
-    lineHeight: 56,
-    transform: [{ rotate: '180deg' }],
-  },
+  
   titulo: {
     color: colors.primaria,
+    fontFamily: fontFamilies.tituloBold,
     fontSize: 38,
     fontWeight: '800',
     letterSpacing: 0.2,
@@ -44,6 +40,7 @@ export const styles = StyleSheet.create({
   },
   subtitulo: {
     color: '#708A7E',
+    fontFamily: fontFamilies.corpoRegular,
     fontSize: fontSizes.corpo,
     textAlign: 'center',
   },
@@ -52,6 +49,7 @@ export const styles = StyleSheet.create({
   },
   rotulo: {
     color: colors.textoSuave,
+    fontFamily: fontFamilies.corpoMedium,
     fontSize: 12,
     fontWeight: '500',
     marginBottom: 8,
@@ -63,6 +61,7 @@ export const styles = StyleSheet.create({
     borderRadius: 22,
     backgroundColor: colors.superficie,
     color: colors.texto,
+    fontFamily: fontFamilies.corpoRegular,
     fontSize: 18,
     letterSpacing: 4,
     paddingHorizontal: 20,
@@ -77,6 +76,7 @@ export const styles = StyleSheet.create({
   },
   textoBotao: {
     color: colors.textoNoBotao,
+    fontFamily: fontFamilies.corpoBold,
     fontSize: fontSizes.botao,
     fontWeight: '700',
   },
